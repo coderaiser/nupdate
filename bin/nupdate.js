@@ -9,8 +9,11 @@ import currify from 'currify';
 import minimist from 'minimist';
 import {tryToCatch} from 'try-to-catch';
 import {tryCatch} from 'try-catch';
+import {getName} from 'pyproject';
 import eof from '../lib/eof.js';
 import {getVersion} from '../lib/version.js';
+import {getPypiVersion} from '../lib/pypi.js';
+import {isPyproject} from '../lib/nupdate-pyproject.js';
 
 const {parse} = JSON;
 const {keys} = Object;
@@ -164,17 +167,19 @@ async function main(pattern, options) {
     const versionStore = fullstore();
     const pathStore = fullstore();
     
-    const cmd = getCmd({
-        name,
-        version,
-    });
+    const path = await find();
     
-    return resolve(tryExec(cmd))
-        .then(JSON.parse)
-        .then(getVersion)
-        .then(versionStore)
-        .then(find)
-        .then(pathStore)
+    pathStore(path);
+    
+    if (isPyproject(path))
+        versionStore(version || options.remove || await getPypiVersion(name));
+    else
+        versionStore(getVersion(JSON.parse(tryExec(getCmd({
+            name,
+            version,
+        })))));
+    
+    return resolve(path)
         .then(update(
             name,
             options,
@@ -183,7 +188,7 @@ async function main(pattern, options) {
         ))
         .then(eof)
         .then(save(pathStore))
-        .then(ifInstall(options.install, name))
+        .then(ifInstall(options.install && !isPyproject(path), name))
         .then(ifCommit({
             options,
             name,
@@ -204,7 +209,7 @@ function _ifCommit({options, name, pathStore, versionStore}) {
         return;
     
     const data = fs.readFileSync(pathStore(), 'utf8');
-    const {name: mainName, commitType = 'colon'} = JSON.parse(data);
+    const {name: mainName, commitType = 'colon'} = readMeta(pathStore(), data);
     
     const message = options.remove ? ': drop' : ` v${versionStore()}`;
     
@@ -225,17 +230,34 @@ function _ifCommit({options, name, pathStore, versionStore}) {
 
 async function find() {
     const {findUp} = await import('find-up');
-    return await findUp('package.json');
+    
+    return await findUp(['package.json', 'pyproject.toml']);
 }
 
 async function _update(name, options, path, version) {
     if (!name)
         return;
     
-    const {nupdate} = await import('../lib/nupdate.js');
     const info = fs.readFileSync(path(), 'utf8');
     
+    if (isPyproject(path())) {
+        const {nupdatePyproject} = await import('../lib/nupdate-pyproject.js');
+        
+        return nupdatePyproject(name, version(), info, options);
+    }
+    
+    const {nupdate} = await import('../lib/nupdate.js');
+    
     return nupdate(name, version(), info, options);
+}
+
+function readMeta(path, data) {
+    if (isPyproject(path))
+        return {
+            name: getName(data),
+        };
+    
+    return JSON.parse(data);
 }
 
 function onError(error) {

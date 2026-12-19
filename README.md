@@ -7,8 +7,22 @@
 [BuildStatusURL]: https://github.com/coderaiser/nupdate/actions/workflows/nodejs.yml "Build Status"
 [LicenseURL]: https://tldrlegal.com/license/mit-license "MIT License"
 
-Update node modules dependecy to last version in `package.json`. For bower you could use [bupdate](https://github.com/coderaiser/bupdate "bupdate").
+Update node modules dependecy to last version in `package.json` or `pyproject.toml`. For bower you could use [bupdate](https://github.com/coderaiser/bupdate "bupdate").
 Respects `commitType = colon | paren` from `package.json`.
+
+## pyproject.toml
+
+When the nearest manifest is `pyproject.toml` (`package.json` wins when both are in the same directory), `nupdate` works with it:
+
+- latest version is taken from [pypi.org](https://pypi.org), or from `name:version`;
+- `project.dependencies` and `dependency-groups` are updated, `--dev` adds to `dependency-groups.dev`;
+- operator is kept (`>=`, `~=`), `--save-exact` writes `==`;
+- `--add`, `--remove`, `--commit` work, `--install`, `--set-any` and `--public` are for npm only.
+
+```sh
+nupdate requests
+nupdate pytest -a -D
+```
 
 ## Install
 
