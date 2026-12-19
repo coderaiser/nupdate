@@ -2,7 +2,7 @@
   "name": "nupdate",
   "version": "14.1.0",
   "description": "Update node module dependency in package.json",
-  "main": "lib/nupdate.js",
+  "main": "lib/npm/nupdate.js",
   "type": "module",
   "bin": {
     "nupdate": "bin/nupdate.js"
@@ -18,12 +18,9 @@
     "watcher": "madrun watcher"
   },
   "dependencies": {
-    "currify": "^4.0.0",
     "detect-indent": "^7.0.0",
     "find-up": "^8.0.0",
     "finicky": "^2.0.1",
-    "for-each-key": "^2.0.0",
-    "fullstore": "^4.0.0",
     "jessy": "^5.0.0",
     "jonny": "^3.0.0",
     "minimist": "^1.2.0",
@@ -31,13 +28,13 @@
     "pyproject": "^1.1.0",
     "sorted-object": "^2.0.1",
     "try-catch": "^4.0.6",
-    "try-to-catch": "^4.0.2",
-    "wraptile": "^3.0.0"
+    "try-to-catch": "^4.0.2"
   },
   "devDependencies": {
     "eslint": "^10.0.0",
     "eslint-plugin-putout": "^31.1.3",
     "madrun": "^13.0.2",
+    "montag": "^2.0.3",
     "nodemon": "^3.0.1",
     "putout": "^42.5.1",
     "redlint": "^6.5.0",
