@@ -28,6 +28,8 @@ jobs:
         run: bun install --no-save
       - name: Init Madrun
         run: madrun --init
+      - name: Lint AI
+        uses: coderaiser/ningen@v1
       - name: Lint
         run: redrun lint
       - name: Coverage
