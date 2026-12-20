@@ -18,7 +18,7 @@
     "watcher": "madrun watcher"
   },
   "dependencies": {
-    "detect-indent": "^7.0.0",
+    "detect-indent": "^8.0.0",
     "find-up": "^8.0.0",
     "finicky": "^2.0.1",
     "jessy": "^5.0.0",
