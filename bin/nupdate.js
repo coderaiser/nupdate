@@ -1,18 +1,17 @@
 #!/usr/bin/env node
 
-import {createRequire} from 'node:module';
 import {execSync} from 'node:child_process';
 import {readFile, writeFile} from 'node:fs/promises';
 import process from 'node:process';
 import {findUp} from 'find-up';
+import packageJson from '../package.json' with {
+    type: 'json',
+};
 import {cli} from '../lib/cli/index.js';
-
-const require = createRequire(import.meta.url);
-const {version} = require('../package');
 
 const exitCode = await cli({
     argv: process.argv.slice(2),
-    version,
+    version: packageJson.version,
     readFile,
     writeFile,
     findUp,
