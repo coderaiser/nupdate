@@ -1,3 +1,12 @@
+2026.12.20, v14.2.0
+
+feature:
+- 01ee9a9 nupdate: eslint-plugin-putout v32.0.1
+- 730c2bf nupdate: detect-indent v8.0.0
+- ab6302f nupdate: exit code 1 on error, import package.json
+- cb8a6b0 nupdate: move logic from bin to lib/cli, async/await, split npm and pypi
+- fd10b29 nupdate: pyproject.toml support
+
 2026.08.16, v14.1.0
 
 feature:
